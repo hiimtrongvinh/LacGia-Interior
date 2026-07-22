@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự Án Đã Thực Hiện - Nội Thất Lạc Gia</title>
+  <meta name="description" content="Tổng hợp các dự án thiết kế nội thất và thi công nội thất biệt thự, penthouse, chung cư cao cấp thực tế do Nội Thất Lạc Gia thực hiện.">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-neutral-800 antialiased p-0 m-0">
+
+  <!-- Header Component Mount Point -->
+  <div id="header-container"></div>
+
+  <!-- Page Banner Header (KỊCH TRẦN - FULL BLEED TO TOP 0) -->
+  <div class="relative bg-neutral-900 text-white pt-36 pb-16 bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg');">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      
+      <!-- Bên Trái: Title trang & Breadcrumbs -->
+      <div class="text-left space-y-2">
+        <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-wider text-white" id="projectHeroTitle">DỰ ÁN ĐÃ THỰC HIỆN</h1>
+        <p class="text-sm text-amber-400 font-medium" id="projectHeroBreadcrumb">Trang chủ / Dự án</p>
+      </div>
+
+      <!-- Bên Phải: Bộ lọc (viết thường, không uppercase) -->
+      <div class="flex flex-wrap items-center md:justify-end gap-2.5 text-xs md:text-sm">
+        <button onclick="filterProjects('all')" id="btn-all" class="filter-btn bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full shadow-sm border border-amber-500">Tất cả</button>
+        <button onclick="filterProjects('biet-thu')" id="btn-biet-thu" class="filter-btn bg-neutral-800/80 hover:bg-amber-600 hover:text-white text-gray-200 font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">Biệt thự</button>
+        <button onclick="filterProjects('khach-san')" id="btn-khach-san" class="filter-btn bg-neutral-800/80 hover:bg-amber-600 hover:text-white text-gray-200 font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">Khách sạn</button>
+        <button onclick="filterProjects('chung-cu')" id="btn-chung-cu" class="filter-btn bg-neutral-800/80 hover:bg-amber-600 hover:text-white text-gray-200 font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">Chung cư</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main Content Layout (Khung max-w-7xl) -->
+  <main class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-10">
+
+      <!-- Grid 3 Columns Projects -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Component Mount Point -->
+  <div id="footer-container"></div>
+
+  <!-- Floating Speed Dial Widgets Mount Point -->
+  <div id="widgets-container"></div>
+
+  <!-- Scripts -->
+  <script src="data/site-data.js"></script>
+  <script src="components/header.js?v=4"></script>
+  <script src="components/footer.js"></script>
+  <script src="components/widgets.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+  <script>
+    // Database dự án phân loại theo hình thức (thiet-ke / thi-cong) và công trình (biet-thu / chung-cu / khach-san)
+    const rawProjects = [
+      // DỰ ÁN THIẾT KẾ
+      { mode: "thiet-ke", type: "biet-thu", title: "Thiết kế nội thất biệt thự thông tầng Vĩnh Yên", img: "https://noithatlacgia.vn/wp-content/uploads/2025/08/thiet-ke-noi-that-biet-thu-thong-tang-chi-minh-lam-vinh-yen-28.jpg", desc: "Chủ đầu tư: Chị Minh | Gỗ óc chó sang trọng" },
+      { mode: "thiet-ke", type: "biet-thu", title: "Thiết kế biệt thự KĐT Dương Nội - Anh Hùng", img: "https://noithatlacgia.vn/wp-content/uploads/2024/07/thiet-ke-noi-that-biet-thu-an-khang-anh-hung-4.jpg", desc: "Chủ đầu tư: Anh Hùng | Bố trí không gian mở" },
+      { mode: "thiet-ke", type: "chung-cu", title: "Thiết kế căn hộ duplex chung cư Vinhomes", img: "https://noithatlacgia.vn/wp-content/uploads/2022/07/slide-lita-sofa.jpg", desc: "Chất liệu gỗ óc chó kết hợp da bò tự nhiên" },
+      { mode: "thiet-ke", type: "khach-san", title: "Thiết kế sảnh đón tiếp khách sạn Central Hạ Long", img: "https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg", desc: "Quy mô dự án 5 sao | Phong cách hiện đại" },
+
+      // DỰ ÁN THI CÔNG
+      { mode: "thi-cong", type: "biet-thu", title: "Thi công hoàn thiện biệt thự cao cấp Bắc Ninh", img: "https://noithatlacgia.vn/wp-content/uploads/2024/10/Thiet-ke-noi-that-biet-thu-dep-bac-ninh-anh-ha-10.jpg", desc: "Chủ đầu tư: Anh Hà | Trọn gói lắp đặt đồ gỗ" },
+      { mode: "thi-cong", type: "biet-thu", title: "Thi công lắp đặt biệt thự Thanh Hóa", img: "https://noithatlacgia.vn/wp-content/uploads/2024/10/thiet-ke-noi-that-biet-thu-tai-thanh-hoa-anh-hung-17.jpg", desc: "Chủ đầu tư: Anh Hùng | Quy mô: 300m2 sàn gỗ óc chó" },
+      { mode: "thi-cong", type: "chung-cu", title: "Thi công nội thất chung cư An Khang Dương Nội", img: "https://noithatlacgia.vn/wp-content/uploads/2026/05/thiet-ke-noi-that.jpg", desc: "Chủ đầu tư: Anh Hùng | Hệ tủ bếp và bàn ăn liền khối" }
+    ];
+
+    let filteredProjectsByMode = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const mode = urlParams.get('type') || 'thiet-ke'; // Mặc định hiển thị thiết kế
+      const filter = urlParams.get('filter'); // Lấy bộ lọc công trình nếu có
+
+      const heroTitleEl = document.getElementById('projectHeroTitle');
+      const heroBreadcrumbEl = document.getElementById('projectHeroBreadcrumb');
+
+      // Tách biệt Tiêu đề
+      if (mode === 'thiet-ke') {
+        heroTitleEl.textContent = 'DỰ ÁN THIẾT KẾ NỔI BẬT';
+        heroBreadcrumbEl.textContent = 'Trang chủ / Dự án thiết kế';
+        filteredProjectsByMode = rawProjects.filter(p => p.mode === 'thiet-ke');
+      } else if (mode === 'thi-cong') {
+        heroTitleEl.textContent = 'DỰ ÁN THI CÔNG THỰC TẾ';
+        heroBreadcrumbEl.textContent = 'Trang chủ / Dự án thi công';
+        filteredProjectsByMode = rawProjects.filter(p => p.mode === 'thi-cong');
+      } else {
+        filteredProjectsByMode = rawProjects;
+      }
+
+      // Nếu có sẵn bộ lọc công trình (biet-thu, chung-cu, khach-san) từ link dịch vụ
+      if (filter) {
+        filterProjects(filter);
+      } else {
+        filterProjects('all');
+      }
+    });
+
+    function renderProjects(items) {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = items.map(proj => `
+        <div class="group border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition bg-white text-center">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
+            <img src="${proj.img}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-amber-600 text-white font-bold text-xs uppercase px-4 py-2 rounded-full">Xem chi tiết</span>
+            </div>
+          </div>
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold text-amber-700 uppercase">${proj.type === 'biet-thu' ? 'Biệt thự' : proj.type === 'khach-san' ? 'Khách sạn' : 'Chung cư'}</span>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 group-hover:text-amber-600 transition line-clamp-1">${proj.title}</h3>
+            <p class="text-xs text-gray-500">${proj.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProjects(type) {
+      // Toggle active button style
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-600', 'text-white', 'font-bold');
+        btn.classList.add('bg-neutral-800/80', 'text-gray-200', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`btn-${type}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-neutral-800/80', 'text-gray-200', 'font-semibold');
+        activeBtn.classList.add('bg-amber-600', 'text-white', 'font-bold');
+      }
+
+      if (type === 'all') {
+        renderProjects(filteredProjectsByMode);
+      } else {
+        const filtered = filteredProjectsByMode.filter(p => p.type === type);
+        renderProjects(filtered);
+      }
+    }
+  </script>
+</body>
+</html>
+
+

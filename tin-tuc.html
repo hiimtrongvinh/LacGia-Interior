@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Tức & Kiến Thức Nội Thất - Nội Thất Lạc Gia</title>
+  <meta name="description"
+    content="Cập nhật tin tức kiến thức nhà đẹp, tư vấn phong thủy phòng khách phòng ngủ và các xu hướng thiết kế nội thất gỗ óc chó mới nhất.">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-neutral-800 antialiased p-0 m-0">
+
+  <!-- Header Component Mount Point -->
+  <div id="header-container"></div>
+
+  <!-- Page Banner Header (KỊCH TRẦN - FULL BLEED TO TOP 0) -->
+  <div class="relative bg-neutral-900 text-white pt-36 pb-16 bg-cover bg-center"
+    style="background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg');">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      
+      <!-- Bên Trái: Title trang & Breadcrumbs -->
+      <div class="text-left space-y-2">
+        <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-wider text-white">TIN TỨC & KIẾN THỨC NỘI THẤT</h1>
+        <p class="text-sm text-amber-400 font-medium">Trang chủ / Tin tức</p>
+      </div>
+
+      <!-- Bên Phải: Bộ lọc (viết thường, không uppercase) -->
+      <div class="flex flex-wrap items-center md:justify-end gap-2.5 text-xs md:text-sm">
+        <button type="button" onclick="filterNews('all', this, true)" id="tab-all"
+          class="news-filter-btn active bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full transition shadow border border-amber-500">
+          Tất cả
+        </button>
+        <button type="button" onclick="filterNews('nha-dep', this, true)" id="tab-nha-dep"
+          class="news-filter-btn bg-neutral-800/80 hover:bg-amber-600 text-gray-200 hover:text-white font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">
+          Kiến thức nhà đẹp
+        </button>
+        <button type="button" onclick="filterNews('tong-hop', this, true)" id="tab-tong-hop"
+          class="news-filter-btn bg-neutral-800/80 hover:bg-amber-600 text-gray-200 hover:text-white font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">
+          Kiến thức tổng hợp
+        </button>
+        <button type="button" onclick="filterNews('phong-thuy', this, true)" id="tab-phong-thuy"
+          class="news-filter-btn bg-neutral-800/80 hover:bg-amber-600 text-gray-200 hover:text-white font-medium px-5 py-2.5 rounded-full transition border border-neutral-700">
+          Phong thủy
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-10">
+
+      <!-- Full Width Grid 6 News Articles Placeholders -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="newsGrid">
+
+        <!-- Article 1 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="nha-dep">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2025/08/thiet-ke-noi-that-biet-thu-thong-tang-chi-minh-lam-vinh-yen-28.jpg"
+                alt="Phòng ngủ master 30m2" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Kiến thức nhà đẹp</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 31/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Thiết kế nội thất phòng ngủ master 30m2 tiện nghi và đẳng cấp</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Phòng ngủ master 30m2 là không gian lý tưởng để tạo nên không gian nghỉ ngơi sang trọng với đầy đủ công
+              năng tủ quần áo âm tường, bàn trang điểm và giường ngủ gỗ óc chó cao cấp.
+            </p>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="tong-hop">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2024/10/Thiet-ke-noi-that-biet-thu-dep-bac-ninh-anh-ha-10.jpg" alt="Phòng ngủ master"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Kiến thức tổng hợp</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 28/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Thiết kế nội thất phòng ngủ Master – Không gian nghỉ ngơi đẳng cấp</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Phòng ngủ master là không gian riêng tư quan trọng nhất trong nhà. Khám phá cách chọn màu sắc và chất liệu
+              gỗ tự nhiên giúp mang lại giấc ngủ sâu thư thái.
+            </p>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="phong-thuy">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2024/10/thiet-ke-noi-that-biet-thu-tai-thanh-hoa-anh-hung-17.jpg" alt="Phòng khách liền bếp"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Phong thủy</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 25/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Thiết kế phòng khách liền bếp – Tối ưu không gian sống chuẩn phong thủy</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Thiết kế phòng khách liền bếp là xu hướng phổ biến giúp mở rộng không gian cho biệt thự và chung cư hiện
+              đại, đồng thời giữ ngọn lửa ấm cúng gia đình.
+            </p>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="nha-dep">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2024/07/thiet-ke-noi-that-biet-thu-an-khang-anh-hung-4.jpg" alt="Căn hộ 80m2"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Kiến thức nhà đẹp</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 20/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Thiết kế nội thất căn hộ 80m2 3 phòng ngủ: hiện đại, tiện nghi</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Giải pháp bố trí mặt bằng căn hộ 80m2 3 phòng ngủ tối ưu diện tích sử dụng cho gia đình 4-5 thành viên mà
+              vẫn đảm bảo tính thẩm mỹ cao.
+            </p>
+          </div>
+        </article>
+
+        <!-- Article 5 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="tong-hop">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/thiet-ke-noi-that.jpg" alt="Kinh nghiệm chọn sofa gỗ"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Kiến thức tổng hợp</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 15/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Bí quyết chọn mua bộ sofa gỗ óc chó chất lượng bền đẹp trên 20 năm</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Kinh nghiệm nhận biết gỗ óc chó xẻ sấy chuẩn nhập khẩu Bắc Mỹ, độ ẩm đạt tiêu chuẩn và cách vệ sinh bảo
+              dưỡng gỗ óc chó đúng cách.
+            </p>
+          </div>
+        </article>
+
+        <!-- Article 6 -->
+        <article
+          class="news-card border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white"
+          data-category="phong-thuy">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <a href="#">
+              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/thi-cong-noi-that.jpg" alt="Thi công nội thất chuẩn tiến độ"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </a>
+          </div>
+          <div class="p-6 space-y-2.5">
+            <div class="text-xs text-amber-600 font-semibold flex items-center gap-3">
+              <span><i class="fa fa-folder mr-1"></i> Phong thủy</span>
+              <span class="text-gray-400"><i class="fa fa-calendar mr-1"></i> 10/10/2024</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg text-neutral-900 hover:text-amber-600 transition line-clamp-2">
+              <a href="#">Quy trình thi công nội thất biệt thự chuyên nghiệp từ A đến Z</a>
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+              Các bước giám sát sản xuất tại xưởng 3500m2 đến thi công hoàn thiện bàn giao mặt bằng cho khách hàng đúng
+              cam kết tiến độ.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Component Mount Point -->
+  <div id="footer-container"></div>
+
+  <!-- Floating Speed Dial Widgets Mount Point -->
+  <div id="widgets-container"></div>
+
+  <!-- Scripts -->
+  <script src="data/site-data.js"></script>
+  <script src="components/header.js?v=4"></script>
+  <script src="components/footer.js"></script>
+  <script src="components/widgets.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+  <script>
+    function filterNews(cat, btn, updateHash = false) {
+      const cards = document.querySelectorAll('.news-card');
+      const btns = document.querySelectorAll('.news-filter-btn');
+
+      btns.forEach(b => {
+        b.classList.remove('bg-amber-600', 'text-white', 'shadow', 'active', 'border-amber-500');
+        b.classList.add('bg-neutral-800/80', 'text-gray-200', 'border-neutral-700');
+      });
+
+      if (btn) {
+        btn.classList.remove('bg-neutral-800/80', 'text-gray-200', 'border-neutral-700');
+        btn.classList.add('bg-amber-600', 'text-white', 'shadow', 'active', 'border-amber-500');
+      }
+
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Đồng bộ thẻ hash trên thanh địa chỉ URL mà không reload trang
+      if (updateHash) {
+        const newHash = cat === 'all' ? '#' : `#${cat}`;
+        if (window.location.hash !== newHash) {
+          history.pushState(null, null, window.location.pathname + newHash);
+        }
+      }
+    }
+
+    function syncNewsFilterFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && ['nha-dep', 'tong-hop', 'phong-thuy'].includes(hash)) {
+        const targetBtn = document.getElementById(`tab-${hash}`);
+        if (targetBtn) {
+          filterNews(hash, targetBtn, false);
+        }
+      } else {
+        const defaultBtn = document.getElementById('tab-all');
+        if (defaultBtn) {
+          filterNews('all', defaultBtn, false);
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', syncNewsFilterFromHash);
+    window.addEventListener('hashchange', syncNewsFilterFromHash);
+  </script>
+</body>
+
+</html>
+
+
