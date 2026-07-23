@@ -3,191 +3,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liên hệ - Nội Thất Lạc Gia</title>
-  <meta name="description" content="Liên hệ với Nội Thất Lạc Gia - Showroom Hà Nội và TP.HCM. Đăng ký tư vấn thiết kế và thi công nội thất gỗ óc chó cao cấp.">
-
+  <title>Liên Hệ & Hợp Tác - Cẩm Nang Nhà Đẹp</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#fcfbf7',
+            emeraldDeep: '#022c22',
+            emeraldMain: '#047857',
+            emeraldHover: '#065f46',
+            emeraldLight: '#f0fdf4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <!-- Custom Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-white text-neutral-800 antialiased p-0 m-0">
+<body class="bg-ivory text-neutral-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- Header Component Mount Point -->
-  <div id="header-container"></div>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-emeraldMain/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold shadow-md shadow-emeraldMain/20 group-hover:scale-105 transition-transform font-sans">C</span>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg leading-tight tracking-wider text-emeraldDeep font-sans">CẨM NANG</span>
+          <span class="font-light text-xs tracking-widest text-emeraldMain font-sans">NHÀ ĐẸP</span>
+        </div>
+      </a>
 
-  <!-- Page Banner Header (KỊCH TRẦN - FULL BLEED TO TOP 0) -->
-  <div class="relative bg-neutral-900 text-white pt-36 pb-20 bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg');">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-wider mb-3">LIÊN HỆ VỚI NỘI THẤT LẠC GIA</h1>
-      <p class="text-sm text-amber-400 font-medium">Trang chủ / Liên hệ</p>
+      <!-- Desktop Nav with 2-Level Dropdown -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-neutral-600 font-sans">
+        <a href="index.html" class="hover:text-emeraldMain transition-colors">Trang chủ</a>
+        <div class="relative group py-2">
+          <a href="chuyen-muc.html" class="flex items-center gap-1 hover:text-emeraldMain transition-colors">
+            Chuyên mục <i class="fa-solid fa-chevron-down text-[10px] opacity-60 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-64">
+            <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1 text-xs">
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=noi-that" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-couch text-emeraldMain mr-2"></i>Trang Trí Nội Thất</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-khach" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng khách</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-ngu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng ngủ</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=bep-an" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=kien-truc" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-building text-emeraldMain mr-2"></i>Thiết Kế & Xây Dựng</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=nha-pho" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Nhà phố giếng trời</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=biet-thu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Biệt thự sinh thái</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-compass text-emeraldMain mr-2"></i>Phong Thủy Khoa Học</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=huong-nha" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Hướng nhà & Cửa chính</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=phong-thuy-bep" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phong thủy bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=song-xanh" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-leaf text-emeraldMain mr-2"></i>Không Gian Sống Xanh</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=cay-trong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Cây cảnh trong nhà</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=tiet-kiem-nang-luong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Tiết kiệm năng lượng</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors">Blog kiến thức</a>
+        <a href="hoi-dap.html" class="hover:text-emeraldMain transition-colors">Hỏi đáp</a>
+        <a href="lookbook.html" class="hover:text-emeraldMain transition-colors">Không gian đẹp</a>
+        <a href="lien-he.html" class="text-emeraldMain font-semibold hover:text-emeraldHover transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- Lengthened Search Box & Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <form action="tin-tuc.html" method="GET" class="relative hidden sm:block">
+          <input type="text" name="s" placeholder="Tìm kiếm bài viết, ý tưởng..." class="bg-stone-100 hover:bg-stone-200/50 border border-transparent text-xs px-4 py-2.5 pr-9 rounded-full focus:outline-none focus:border-emeraldMain focus:bg-white transition-all w-52 focus:w-72 font-sans">
+          <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-emeraldMain transition-colors text-xs">
+            <i class="fa fa-search font-sans"></i>
+          </button>
+        </form>
+        <button id="menuToggle" class="md:hidden text-2xl text-emeraldDeep p-2 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-emeraldMain/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <form action="tin-tuc.html" method="GET" class="relative py-2">
+        <input type="text" name="s" placeholder="Tìm kiếm bài viết..." class="w-full bg-stone-100 border border-neutral-200 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:border-emeraldMain">
+        <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-emeraldMain text-sm"><i class="fa fa-search"></i></button>
+      </form>
+      <a href="index.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Trang chủ</a>
+      <a href="chuyen-muc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Chuyên mục</a>
+      <a href="tin-tuc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Blog kiến thức</a>
+      <a href="hoi-dap.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Hỏi đáp</a>
+      <a href="lookbook.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Không gian đẹp</a>
+      <a href="lien-he.html" class="block py-2 text-emeraldMain font-semibold">Liên hệ</a>
+    </div>
+  </header>
+
+  <!-- BANNER HEADER -->
+  <div class="bg-emeraldDeep text-white py-12 border-b border-emeraldMain/10 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-2 text-left">
+      <h1 class="text-3xl font-bold tracking-wide text-white font-sans">LIÊN HỆ & HỢP TÁC</h1>
+      <p class="text-xs text-emeraldMain font-medium uppercase tracking-wider">Trang chủ / Liên hệ</p>
     </div>
   </div>
 
-  <!-- MAIN CONTACT CONTENT -->
-  <main class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
-      
-      <!-- Main Title -->
-      <h2 class="text-xl md:text-2xl font-bold uppercase text-neutral-900 mb-8 tracking-wide border-b border-gray-200 pb-4">
-        CÔNG TY TNHH SẢN XUẤT & THƯƠNG MẠI LẠC GIA PHÁT
-      </h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-        
-        <!-- CỘT TRÁI (6 Cols): Thông Tin Lạc Gia + Form Liên Hệ -->
-        <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
-          
-          <!-- Khối Thông Tin Công Ty -->
-          <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 space-y-3 text-sm text-neutral-800">
-            <h2 class="text-base font-bold text-amber-700 uppercase tracking-wide flex items-center gap-2 border-b border-stone-200 pb-2">
-              <i class="fa fa-building"></i> Hệ Thống Showroom & Nhà Máy
-            </h2>
-
-            <div class="space-y-2 text-gray-700">
-              <div>
-                <p class="font-bold text-neutral-900">📍 Cơ sở 1 (Hà Nội):</p>
-                <p class="pl-4 text-xs md:text-sm">BT M12-L01, KĐT Dương Nội, Phường Dương Nội, TP Hà Nội</p>
-                <p class="pl-4 text-xs md:text-sm">Hotline : <a href="tel:0966555355" class="text-amber-600 font-bold hover:underline">0966555355</a></p>
-              </div>
-
-              <div>
-                <p class="font-bold text-neutral-900">📍 Cơ sở 2 (TP.HCM):</p>
-                <p class="pl-4 text-xs md:text-sm">T3-10, Vinhomes Grand Park, Phường Long Bình, TP.HCM</p>
-                <p class="pl-4 text-xs md:text-sm">Hotline : <a href="tel:0966555355" class="text-amber-600 font-bold hover:underline">0966 555 355</a></p>
-              </div>
-
-              <div class="pt-1">
-                <p class="font-bold text-neutral-900">🏭 Nhà máy sản xuất:</p>
-                <p class="pl-4 text-xs md:text-sm">Hòa Bình, xã Hạ Bằng, TP Hà Nội</p>
-              </div>
-
-              <div class="pt-1">
-                <p class="font-bold text-neutral-900">✉️ Email liên hệ:</p>
-                <p class="pl-4 text-xs md:text-sm"><a href="mailto:lacgia6688@gmail.com" class="text-amber-600 font-semibold hover:underline">lacgia6688@gmail.com</a></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Form Liên Hệ Chuẩn -->
-          <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm">
-            <h2 class="text-base font-bold text-neutral-900 uppercase tracking-wide mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
-              <i class="fa fa-envelope-open-text text-amber-600"></i> Gửi Yêu Cầu Tư Vấn
-            </h2>
-
-            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã gửi liên hệ! Lạc Gia sẽ gọi lại tư vấn trong ít phút.');" class="space-y-4">
-              
-              <!-- Họ Tên -->
-              <div>
-                <input type="text" name="your-name" placeholder="Họ tên *" required class="w-full border border-gray-300 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-600 transition">
-              </div>
-
-              <!-- SĐT & Email -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <input type="tel" name="your-tel" placeholder="Số điện thoại *" required class="w-full border border-gray-300 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-600 transition">
-                </div>
-                <div>
-                  <input type="email" name="your-email" placeholder="Email" class="w-full border border-gray-300 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-600 transition">
-                </div>
-              </div>
-
-              <!-- Lời Nhắn -->
-              <div>
-                <textarea name="your-message" rows="4" placeholder="Lời nhắn..." class="w-full border border-gray-300 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-600 transition resize-none"></textarea>
-              </div>
-
-              <!-- 4 Checkboxes -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-neutral-700 pt-1">
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" name="check1" class="w-4 h-4 rounded text-amber-600 border-gray-300 focus:ring-amber-500">
-                  <span>Tư vấn sản phẩm bán lẻ</span>
-                </label>
-
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" name="check2" class="w-4 h-4 rounded text-amber-600 border-gray-300 focus:ring-amber-500">
-                  <span>Tư vấn thiết kế nội thất</span>
-                </label>
-
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" name="check3" class="w-4 h-4 rounded text-amber-600 border-gray-300 focus:ring-amber-500">
-                  <span>Tư vấn kiến trúc</span>
-                </label>
-
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" name="check4" class="w-4 h-4 rounded text-amber-600 border-gray-300 focus:ring-amber-500">
-                  <span>Cần báo giá thi công</span>
-                </label>
-              </div>
-
-              <!-- Submit Button -->
-              <div class="pt-2">
-                <button type="submit" class="w-full bg-[#1c2536] hover:bg-neutral-900 text-white font-semibold py-3 rounded-full text-sm uppercase tracking-wider transition shadow-md">
-                  Liên hệ ngay
-                </button>
-              </div>
-
-            </form>
-          </div>
-
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+      <!-- LEFT COLUMN: Contact Form (col-span-7) -->
+      <section class="lg:col-span-7 bg-white border border-emeraldMain/5 p-6 sm:p-8 rounded-2xl shadow-sm flex flex-col justify-between">
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold text-emeraldDeep uppercase tracking-wide border-b border-neutral-100 pb-3 flex items-center gap-2 font-sans">
+            <i class="fa-solid fa-envelope-open-text text-emeraldMain font-sans"></i> Gửi thông tin yêu cầu tư vấn
+          </h2>
+          <p class="text-xs text-neutral-500 leading-relaxed font-body">
+            Hãy để lại thông tin và yêu cầu của bạn bên dưới. Ban Biên Tập Cẩm Nang Nhà Đẹp và các kiến trúc sư liên kết uy tín sẽ phản hồi tư vấn trực tiếp cho bạn sớm nhất có thể.
+          </p>
         </div>
 
-        <!-- CỘT PHẢI (6 Cols): 2 Google Maps Embed Chuẩn Xác Địa Điểm -->
-        <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã gửi liên hệ! Ban biên tập Cẩm Nang Nhà Đẹp sẽ phản hồi trực tiếp hỗ trợ bạn trong ít phút.');" class="space-y-4 mt-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" placeholder="Họ và tên *" required class="w-full bg-ivory border border-neutral-200 text-xs px-4 py-3.5 rounded-xl focus:outline-none focus:border-emeraldMain transition-all">
+            <input type="tel" placeholder="Số điện thoại *" required class="w-full bg-ivory border border-neutral-200 text-xs px-4 py-3.5 rounded-xl focus:outline-none focus:border-emeraldMain transition-all">
+          </div>
+          <input type="email" placeholder="Địa chỉ email" class="w-full bg-ivory border border-neutral-200 text-xs px-4 py-3.5 rounded-xl focus:outline-none focus:border-emeraldMain transition-all">
+          <textarea rows="4" placeholder="Nhu cầu thiết kế, bài trí nội thất hoặc ý kiến đóng góp của bạn *" required class="w-full bg-ivory border border-neutral-200 text-xs px-4 py-3.5 rounded-xl focus:outline-none focus:border-emeraldMain transition-all resize-none"></textarea>
           
-          <!-- MAP 1: Showroom Hà Nội -->
-          <div class="flex-1 flex flex-col bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-            <div class="flex items-center justify-between mb-2 pb-2 border-b border-gray-100">
-              <h3 class="font-bold text-xs md:text-sm uppercase text-neutral-900 flex items-center gap-1.5">
-                <i class="fa fa-map-marker-alt text-red-600"></i> Showroom Hà Nội (BT M12-L01, KĐT Dương Nội)
-              </h3>
-              <a href="https://maps.app.goo.gl/LURA6tsojmKLX7GF8" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-600 hover:underline font-semibold flex items-center gap-1">
-                <span>Google Maps</span> <i class="fa fa-external-link text-[10px]"></i>
-              </a>
+          <button type="submit" class="w-full bg-emeraldMain hover:bg-emeraldHover text-white text-xs font-bold py-3.5 rounded-full transition uppercase tracking-wider shadow-md shadow-emeraldMain/15 font-sans">Gửi yêu cầu liên hệ</button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: Contact Details (col-span-5) -->
+      <section class="lg:col-span-5 bg-white border border-emeraldMain/5 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold text-emeraldDeep uppercase tracking-wide border-b border-neutral-100 pb-3 flex items-center gap-2 font-sans">
+            <i class="fa-solid fa-building text-emeraldMain font-sans"></i> Ban Biên Tập Cẩm Nang
+          </h2>
+          
+          <div class="space-y-5 text-xs text-neutral-600 font-body">
+            <div class="space-y-1">
+              <p class="font-bold text-emeraldDeep text-sm font-sans">✍️ Tòa soạn Hà Nội:</p>
+              <p class="pl-4">Địa chỉ: KĐT Dương Nội, Quận Hà Đông, TP. Hà Nội</p>
+              <p class="pl-4">Hotline: <a href="tel:0966555355" class="text-emeraldMain font-semibold hover:underline">0966.555.355</a></p>
             </div>
-            <div class="w-full flex-1 min-h-[290px] rounded overflow-hidden border border-gray-200 bg-gray-100">
-              <iframe class="w-full h-full min-h-[290px]" src="https://www.google.com/maps?q=Nội+Thất+Lạc+Gia+BT+M12-L01+KĐT+Dương+Nội+Hà+Đông+Hà+Nội&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            
+            <div class="space-y-1 border-t border-neutral-100 pt-4">
+              <p class="font-bold text-emeraldDeep text-sm font-sans">✍️ Văn phòng TP.HCM:</p>
+              <p class="pl-4">Địa chỉ: Vinhomes Grand Park, Phường Long Bình, TP. Thủ Đức, TP.HCM</p>
+              <p class="pl-4">Hotline: <a href="tel:0966555355" class="text-emeraldMain font-semibold hover:underline">0966.555.355</a></p>
+            </div>
+            
+            <div class="space-y-1 border-t border-neutral-100 pt-4">
+              <p class="font-bold text-emeraldDeep text-sm font-sans">📩 Email liên hệ tòa soạn:</p>
+              <p class="pl-4"><a href="mailto:camnangnhadep.vietnam@gmail.com" class="text-emeraldMain font-semibold hover:underline">camnangnhadep.vietnam@gmail.com</a></p>
             </div>
           </div>
-
-          <!-- MAP 2: Showroom TP. Hồ Chí Minh -->
-          <div class="flex-1 flex flex-col bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-            <div class="flex items-center justify-between mb-2 pb-2 border-b border-gray-100">
-              <h3 class="font-bold text-xs md:text-sm uppercase text-neutral-900 flex items-center gap-1.5">
-                <i class="fa fa-map-marker-alt text-red-600"></i> Showroom TP.HCM (T3-10 Vinhomes Grand Park)
-              </h3>
-              <a href="https://maps.app.goo.gl/8tzcaN4M4j4FmFGQ9" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-600 hover:underline font-semibold flex items-center gap-1">
-                <span>Google Maps</span> <i class="fa fa-external-link text-[10px]"></i>
-              </a>
-            </div>
-            <div class="w-full flex-1 min-h-[290px] rounded overflow-hidden border border-gray-200 bg-gray-100">
-              <iframe class="w-full h-full min-h-[290px]" src="https://www.google.com/maps?q=Showroom+Nội+Thất+Lạc+Gia+T3-10+Vinhomes+Grand+Park+Long+Bình+TP+HCM&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-
         </div>
 
-      </div>
-
+        <div class="bg-emeraldLight border border-emeraldMain/15 rounded-xl p-4 flex gap-3 items-center">
+          <div class="w-10 h-10 rounded-full bg-emeraldMain text-white flex items-center justify-center text-lg flex-shrink-0 font-sans">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="space-y-0.5">
+            <h4 class="text-xs font-bold text-emeraldDeep uppercase tracking-wider font-sans">Thời gian làm việc</h4>
+            <p class="text-[10px] text-neutral-500">Thứ 2 - Thứ 7: 8h00 - 17h30 (Nghỉ Chủ Nhật)</p>
+          </div>
+        </div>
+      </section>
     </div>
+
+    <!-- GOOGLE MAPS EMBED -->
+    <section class="space-y-4 font-sans">
+      <h3 class="font-bold text-sm text-emeraldDeep uppercase tracking-wider border-b border-emeraldMain/10 pb-2">Bản đồ văn phòng tòa soạn</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Map HN -->
+        <div class="bg-white border border-emeraldMain/5 p-3 rounded-2xl shadow-sm space-y-2">
+          <h4 class="text-xs font-bold text-emeraldDeep"><i class="fa-solid fa-map-pin text-emeraldMain mr-1"></i> Tòa soạn Hà Nội (KĐT Dương Nội)</h4>
+          <div class="w-full h-80 rounded-xl overflow-hidden border border-neutral-200">
+            <iframe class="w-full h-full" src="https://www.google.com/maps?q=KĐT+Dương+Nội+Hà+Đông+Hà+Nội&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <!-- Map HCM -->
+        <div class="bg-white border border-emeraldMain/5 p-3 rounded-2xl shadow-sm space-y-2">
+          <h4 class="text-xs font-bold text-emeraldDeep"><i class="fa-solid fa-map-pin text-emeraldMain mr-1"></i> Văn phòng TP.HCM (Vinhomes Grand Park)</h4>
+          <div class="w-full h-80 rounded-xl overflow-hidden border border-neutral-200">
+            <iframe class="w-full h-full" src="https://www.google.com/maps?q=Vinhomes+Grand+Park+Long+Bình+Thủ+Đức+TP+HCM&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Footer Component Mount Point -->
-  <div id="footer-container"></div>
+  <!-- FOOTER -->
+  <footer class="bg-emeraldDeep text-gray-300 pt-16 pb-8 border-t-2 border-emeraldMain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10 text-sm leading-relaxed">
+      <!-- Col 1 -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold font-sans">C</span>
+          <div class="flex flex-col">
+            <span class="font-bold text-white tracking-wider text-base font-sans">CẨM NANG</span>
+            <span class="font-light text-xs tracking-widest text-emeraldMain">NHÀ ĐẸP</span>
+          </div>
+        </a>
+        <p class="text-xs text-gray-400 pr-4 font-body">
+          Chuyên trang tổng hợp kiến thức thiết kế nội thất, cẩm nang xây dựng và tư vấn phong thủy nhà ở khoa học. Mang đến nguồn cảm hứng tinh tế và sinh thái cho tổ ấm của bạn.
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
 
-  <!-- Floating Speed Dial Widgets Mount Point -->
-  <div id="widgets-container"></div>
+      <!-- Col 2 -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Văn phòng Ban Biên Tập</h4>
+        <ul class="space-y-2.5 text-xs text-gray-400 font-body">
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> KĐT Dương Nội, Quận Hà Đông, TP. Hà Nội</li>
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> Vinhomes Grand Park, Phường Long Bình, TP. Thủ Đức, TP.HCM</li>
+          <li><i class="fa-solid fa-phone text-emeraldMain mr-2"></i> Hotline: <a href="tel:0966555355" class="hover:text-emeraldMain transition-colors">0966.555.355</a></li>
+          <li><i class="fa-solid fa-envelope text-emeraldMain mr-2"></i> Email: <a href="mailto:camnangnhadep.vietnam@gmail.com" class="hover:text-emeraldMain transition-colors">camnangnhadep.vietnam@gmail.com</a></li>
+        </ul>
+      </div>
 
-  <!-- Scripts -->
-  <script src="data/site-data.js"></script>
-  <script src="components/header.js?v=4"></script>
-  <script src="components/footer.js"></script>
-  <script src="components/widgets.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+      <!-- Col 3 -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Liên kết nhanh</h4>
+        <ul class="space-y-2 text-xs text-gray-400 font-body">
+          <li><a href="index.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Trang chủ</a></li>
+          <li><a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Blog kiến thức</a></li>
+          <li><a href="chuyen-muc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Chuyên mục</a></li>
+          <li><a href="lien-he.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Liên hệ / Hợp tác</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-body">
+      <p>© 2026 Cẩm Nang Nhà Đẹp. Tất cả các quyền được bảo lưu.</p>
+      <p>Thiết kế bởi BBT Cẩm Nang Nhà Đẹp</p>
+    </div>
+  </footer>
+
+  <!-- Script menu toggle -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
 </body>
 </html>
-

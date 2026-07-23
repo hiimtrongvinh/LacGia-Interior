@@ -1,15 +1,14 @@
-/* Custom CSS - Header Gradient Nhẹ Nhàng & Layout Cân Đối */
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+/* Import Google Fonts Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #2b2b2b;
-  background-color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #fcfbf7; /* Trắng ngà */
+  color: #1f2937; /* Gray 800 */
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -17,218 +16,28 @@ body {
   line-height: 1.6;
 }
 
-/* Header Gradient Nhẹ Nhàng: 0%-30% Opacity 85%, 30%-100% Giảm Nhạt Dần Xuống 0% Trong Suốt (Không Blur) */
+/* Typography settings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Header Sticky styling */
 .site-header-wrapper {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0) 100%) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(252, 251, 247, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(4, 120, 87, 0.1);
   transition: all 0.3s ease;
 }
 
-.header-flex {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  height: 80px;
+/* Hiệu ứng zoom ảnh */
+.hover-zoom img {
+  transition: transform 0.5s ease;
 }
-
-/* Desktop Navigation Menu (Flex Row Horizontal) */
-.desktop-nav {
-  display: block;
+.hover-zoom:hover img {
+  transform: scale(1.05);
 }
-
-.nav-menu {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 2px !important;
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.nav-menu > li {
-  position: relative !important;
-  white-space: nowrap !important;
-}
-
-.nav-menu > li > a {
-  color: #ffffff !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  padding: 10px 10px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  transition: color 0.2s ease !important;
-  text-decoration: none !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
-}
-
-.nav-menu > li > a:hover,
-.nav-menu > li.active > a {
-  color: #f59e0b !important;
-}
-
-/* Dropdown Menu */
-.nav-menu .dropdown-menu {
-  position: absolute !important;
-  top: 100% !important;
-  left: 0 !important;
-  background: rgba(18, 18, 18, 0.98) !important;
-  min-width: 230px !important;
-  padding: 6px 0 !important;
-  border-top: 2px solid #f59e0b !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateY(8px) !important;
-  transition: all 0.2s ease !important;
-  list-style: none !important;
-  z-index: 1050 !important;
-  border-radius: 0 0 4px 4px !important;
-}
-
-.nav-menu .dropdown:hover > .dropdown-menu {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) !important;
-}
-
-.nav-menu .dropdown-menu a {
-  color: #e5e5e5 !important;
-  font-size: 13px !important;
-  padding: 9px 16px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  text-decoration: none !important;
-  transition: background 0.2s, color 0.2s !important;
-  font-weight: 500 !important;
-}
-
-.nav-menu .dropdown-menu a:hover {
-  background: #262626 !important;
-  color: #f59e0b !important;
-}
-
-/* Submenu 2nd Level */
-.nav-menu .dropdown-menu .sub-dropdown-menu {
-  position: absolute !important;
-  left: 100% !important;
-  top: 0 !important;
-  background: rgba(18, 18, 18, 0.98) !important;
-  min-width: 200px !important;
-  padding: 6px 0 !important;
-  border-left: 2px solid #f59e0b !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateX(8px) !important;
-  transition: all 0.2s ease !important;
-  list-style: none !important;
-  z-index: 1060 !important;
-}
-
-.nav-menu .dropdown-menu li:hover > .sub-dropdown-menu {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateX(0) !important;
-}
-
-/* Flag & Search Drawer */
-.flag-dropdown {
-  position: relative;
-}
-
-.flag-dropdown-menu {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  background: rgba(18, 18, 18, 0.98);
-  min-width: 140px;
-  padding: 6px 0;
-  border-top: 2px solid #f59e0b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: all 0.2s ease;
-  list-style: none;
-  z-index: 1050;
-  border-radius: 0 0 4px 4px;
-}
-
-.flag-dropdown:hover .flag-dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.search-drawer {
-  position: fixed;
-  top: 0;
-  right: -420px;
-  width: 100%;
-  max-width: 400px;
-  height: 100%;
-  background: #121212;
-  color: #ffffff;
-  z-index: 2000;
-  transition: right 0.35s ease-in-out;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
-}
-
-.search-drawer.open {
-  right: 0;
-}
-
-.search-drawer-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 1999;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-}
-
-.search-drawer-overlay.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Footer & Social Buttons */
-#footer {
-  font-size: 13.5px !important;
-  color: #e5e7eb !important;
-}
-
-.social-icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  color: #ffffff;
-  transition: all 0.25s ease;
-}
-
-.social-icon-btn.fb { background-color: #1877f2; }
-.social-icon-btn.fb:hover { background-color: #0b62d4; transform: scale(1.1); }
-
-.social-icon-btn.pin { background-color: #e60023; }
-.social-icon-btn.pin:hover { background-color: #b8001b; transform: scale(1.1); }
-
-.social-icon-btn.yt { background-color: #ff0000; }
-.social-icon-btn.yt:hover { background-color: #cc0000; transform: scale(1.1); }

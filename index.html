@@ -3,420 +3,567 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nội Thất Lạc Gia - Thiết Kế và Thi Công Nội Thất Gỗ Óc Chó</title>
-  <meta name="description" content="Lạc Gia là đơn vị uy tín hàng đầu chuyên thiết kế và thi công nội thất gỗ óc chó cho biệt thự, chung cư, khách sạn... Mang đến những trải nghiệm tốt nhất, không gian hiện đại, sang trọng.">
-
+  <title>Cẩm Nang Nhà Đẹp - Tạp Chí Thiết Kế, Kiến Trúc Xanh & Không Gian Sống</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#fcfbf7',
+            emeraldDeep: '#022c22',
+            emeraldMain: '#047857',
+            emeraldHover: '#065f46',
+            emeraldLight: '#f0fdf4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <!-- Custom Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-white text-neutral-800 antialiased p-0 m-0">
+<body class="bg-ivory text-neutral-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- Header Component Mount Point (Sticky Header với Opacity Đậm Đọc Chữ Siêu Rõ) -->
-  <div id="header-container"></div>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-emeraldMain/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold shadow-md shadow-emeraldMain/20 group-hover:scale-105 transition-transform font-sans">C</span>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg leading-tight tracking-wider text-emeraldDeep font-sans">CẨM NANG</span>
+          <span class="font-light text-xs tracking-widest text-emeraldMain font-sans">NHÀ ĐẸP</span>
+        </div>
+      </a>
 
-  <!-- 1. HERO SLIDER CAROUSEL (KỊCH TRẦN TRANG WEB - Full Bleed to Top 0) -->
-  <section class="relative bg-black w-full h-[450px] sm:h-[580px] md:h-[680px] lg:h-[780px] overflow-hidden" id="home_slider">
-    
-    <div class="relative w-full h-full overflow-hidden">
-      
-      <!-- Slide Track Wrapper for Horizontal Translate Animation -->
-      <div id="slideTrack" class="flex w-full h-full transition-transform duration-700 ease-in-out">
+      <!-- Desktop Nav with 2-Level Dropdown -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-neutral-600">
+        <a href="index.html" class="text-emeraldMain font-semibold hover:text-emeraldHover transition-colors">Trang chủ</a>
         
-        <!-- Slide 1 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2019/11/sofa-an.png" alt="Sofa gỗ óc chó An" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Slide 2 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2019/11/sofa-thuyen.png" alt="Sofa gỗ óc chó - Thuyền" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Slide 3 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2019/11/sofa-song.png" alt="Sofa gỗ óc chó - Sóng" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Slide 4 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg" alt="Nội Thất Lạc Gia" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Slide 5 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2022/07/slide-lita-sofa.jpg" alt="Lita Sofa" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Slide 6 -->
-        <div class="w-full h-full flex-shrink-0 relative">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2025/07/banner-noi-that-go-oc-cho.png" alt="Nội Thất Gỗ Óc Chó Lạc Gia" class="w-full h-full object-cover">
-        </div>
-
-      </div>
-
-      <!-- Carousel Arrow Controls (< and >) -->
-      <button id="prevSlide" class="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 text-white/80 hover:text-amber-400 bg-black/40 hover:bg-black/80 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-lg md:text-xl transition shadow-lg">
-        <i class="fa fa-chevron-left"></i>
-      </button>
-      <button id="nextSlide" class="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 text-white/80 hover:text-amber-400 bg-black/40 hover:bg-black/80 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-lg md:text-xl transition shadow-lg">
-        <i class="fa fa-chevron-right"></i>
-      </button>
-
-      <!-- Dots Indicators (Đồng bộ tương ứng với từng slide) -->
-      <div id="heroDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
-        <!-- Generated dynamically in app.js -->
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 2. SECTION ONE: ABOUT PJ BOX (Khung Cân Đối max-w-7xl) -->
-  <section class="section-one bg-white py-16 border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
-      
-      <!-- Row 1: THIẾT KẾ NỘI THẤT -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center border border-gray-100 shadow-sm mb-12 overflow-hidden rounded-lg">
-        <div class="p-8 lg:p-14 space-y-4">
-          <h2 class="section-title uppercase text-neutral-900 text-center lg:text-left text-xl font-bold">THIẾT KẾ NỘI THẤT</h2>
-          <p class="text-base text-gray-700 leading-relaxed text-justify">
-            Dịch vụ Thiết Kế Nội Thất Căn Hộ Chung Cư, Biệt Thự, Nhà Phố của Nội Thất Lạc Gia bạn sẽ được làm việc với đội ngũ kiến trúc sư giàu kinh nghiệm, tận tình, chu đáo nhất. Đáp ứng từng chi tiết về những thiết yếu cần có trong không gian ngôi nhà bạn. Lạc Gia sẽ giúp bạn có thể định hình được phong cách ngôi nhà dựa trên những hình ảnh 3D chân thực, cách bố trí đồ đạc sao cho hợp lý nhất và phù hợp với gu thẩm mỹ của bạn nhất.
-          </p>
-          <div class="pt-2 text-center lg:text-left">
-            <a href="dich-vu.html?slug=thiet-ke-noi-that" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-full text-xs uppercase transition shadow hover:shadow-md">Đọc thêm</a>
-          </div>
-        </div>
-        <div class="h-72 lg:h-[400px]">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/thiet-ke-noi-that.jpg" alt="THIẾT KẾ NỘI THẤT" class="w-full h-full object-cover">
-        </div>
-      </div>
-
-      <!-- Row 2: THI CÔNG NỘI THẤT -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center border border-gray-100 shadow-sm overflow-hidden rounded-lg">
-        <div class="h-72 lg:h-[400px] order-2 lg:order-1">
-          <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/thi-cong-noi-that.jpg" alt="THI CÔNG NỘI THẤT" class="w-full h-full object-cover">
-        </div>
-        <div class="p-8 lg:p-14 space-y-4 order-1 lg:order-2">
-          <h2 class="section-title uppercase text-neutral-900 text-center lg:text-left text-xl font-bold">THI CÔNG NỘI THẤT</h2>
-          <p class="text-base text-gray-700 leading-relaxed text-justify">
-            Thi công nội thất là lĩnh vực rất quan trọng trong ngành xây dựng. Một công trình có kết cấu không gian rộng mở nhưng cách bài trí sắp xếp nội thất không hợp lý hoặc lệch phong cách từ gam màu hay chất liệu nội thất, không tận dụng được hết công năng và thẩm mỹ sẽ làm giảm đi giá trị của ngôi nhà rất nhiều.<br>
-            Nội Thất Lạc Gia luôn phải có những tư duy thiết kế độc đáo, sáng tạo giúp cho căn hộ của bạn tiết kiệm chi phí mua nội thất, đảm bảo tính thẩm mỹ cao, công năng sử dụng của nội thất tốt nhất.
-          </p>
-          <div class="pt-2 text-center lg:text-left">
-            <a href="dich-vu.html?slug=thi-cong-noi-that" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-full text-xs uppercase transition shadow hover:shadow-md">Đọc thêm</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 3. SECTION PARALLAX: SẢN PHẨM NỘI THẤT TIÊU BIỂU (Khung max-w-7xl) -->
-  <section id="home-parallax" class="py-16 bg-stone-50 border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
-      
-      <div class="text-center mb-12">
-        <h2 class="section-title uppercase text-xl font-bold">Sản phẩm nội thất tiêu biểu</h2>
-      </div>
-
-      <!-- 6 Products Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Product 1 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/07/ke-tivi-go-oc-cho-cao-cap-thuyen-1.jpg" alt="Kệ tivi gỗ óc chó cao cấp – Thuyền" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Kệ tivi gỗ óc chó cao cấp – Thuyền</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-        <!-- Product 2 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/06/ke-tivi-go-oc-cho-song-1.jpg" alt="Kệ tivi gỗ óc chó Sóng" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Kệ tivi gỗ óc chó Sóng</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-        <!-- Product 3 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/06/sofa-go-oc-cho-hien-dai-song-1.jpg" alt="Sofa gỗ óc chó – Sóng" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Sofa gỗ óc chó – Sóng</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-        <!-- Product 4 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/06/sofa-go-oc-cho-an-13.jpg" alt="Sofa gỗ óc chó – An" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Sofa gỗ óc chó – An</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-        <!-- Product 5 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/sofa-go-oc-cho-thuyen.jpg" alt="Sofa gỗ óc chó – Thuyền" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Sofa gỗ óc chó – Thuyền</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product_item rounded-lg overflow-hidden border border-gray-200 bg-white">
-          <div class="thumb aspect-[3/2] overflow-hidden bg-gray-100">
-            <a href="noi-that-go-oc-cho.html">
-              <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/giuong-ngu-go-oc-cho-gn26-2.jpg" alt="Giường ngủ gỗ óc chó cao cấp GN26" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            </a>
-          </div>
-          <div class="p-4 text-center">
-            <h3 class="product_title"><a href="noi-that-go-oc-cho.html">Giường ngủ gỗ óc chó cao cấp GN26</a></h3>
-            <div class="text-amber-500 text-xs my-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. SECTION TESTIMONIALS: NỘI THẤT LẠC GIA (YouTube Embed nCwdGt9hxhE) -->
-  <section id="home-testimonials" class="relative py-16 bg-neutral-900 text-white bg-cover bg-center" style="background-image: linear-gradient(rgba(17,17,17,0.92), rgba(17,17,17,0.95)), url('https://noithatlacgia.vn/wp-content/uploads/2019/11/slide-noithatlacgia-9.jpg');">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
-      
-      <div class="gt_lg space-y-4">
-        <h3 class="title text-2xl font-bold uppercase tracking-wider text-white">Nội thất lạc gia</h3>
-        <p class="text-sm md:text-base text-gray-300 leading-relaxed text-justify">
-          Nội Thất Lạc Gia là thương hiệu hàng đầu tại Việt Nam chuyên dòng Nội Thất Gỗ Óc Chó Cao Cấp, được thành lập từ năm 2013. Là một trong số ít đơn vị có đầy đủ Showroom và Xưởng sản xuất. Với sứ mệnh mang niềm vui đến mọi gia đình, những giá trị thuần chất và sản phẩm “sang trọng – khác biệt – chất lượng” hiện diện tại các biệt thự cao cấp của Chung Cư – Biệt Thự Vinhomes, Penthouse, Luxury… Chúng tôi đang từng ngày phát triển và không ngừng nghiên cứu, sáng tạo để trao tặng đến quý vị những không gian sống khác biệt nhất!
-        </p>
-        <div class="content-wc text-xs md:text-sm text-gray-400 space-y-1.5 text-justify">
-          <p>Chúng tôi sở hữu nhà máy sản xuất rộng 3500m2 tại Hòa Bình, xã Hạ Bằng Hà Nội và hệ thống Showroom nội thất gỗ óc chó tại:</p>
-          <p><strong class="text-white">Chi nhánh Hà Nội (Trụ sở chính):</strong> BT M12-01, KĐT Dương Nội, Phường Dương Nội, TP Hà Nội</p>
-          <p><strong class="text-white">Chi nhánh Hồ Chí Minh:</strong> T3-10, Vinhomes Grand Park, Phường Long Bình, Hồ Chí Minh</p>
-        </div>
-        <div class="pt-2 text-center lg:text-left">
-          <a href="gioi-thieu.html" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-full text-xs uppercase transition shadow hover:shadow-md">Giới thiệu về nội thất Lạc Gia</a>
-        </div>
-      </div>
-
-      <!-- YouTube Embed chính xác -->
-      <div class="box_video rounded-lg overflow-hidden shadow-2xl border border-neutral-700 bg-neutral-800">
-        <div class="relative aspect-video">
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/nCwdGt9hxhE" title="QUY MÔ NHÀ MÁY SẢN XUẤT THI CÔNG NỘI THẤT LẠC GIA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="p-3 bg-neutral-900 text-center text-xs text-gray-300">
-          <a href="https://www.youtube.com/watch?v=nCwdGt9hxhE&t=2s" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 font-semibold transition">
-            <i class="fa-brands fa-youtube text-red-600 mr-1.5 text-sm"></i> Xem Quy Mô Nhà Máy Lạc Gia Trên YouTube
+        <!-- Category Dropdown Level 0 & Level 1 -->
+        <div class="relative group py-2">
+          <a href="chuyen-muc.html" class="flex items-center gap-1 hover:text-emeraldMain transition-colors">
+            Chuyên mục <i class="fa-solid fa-chevron-down text-[10px] opacity-60 group-hover:rotate-180 transition-transform"></i>
           </a>
+
+          <!-- Dropdown Level 0 -->
+          <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-64">
+            <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1 text-xs">
+              
+              <!-- Item Cap 0: Noi That -->
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=noi-that" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-couch text-emeraldMain mr-2"></i>Trang Trí Nội Thất</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <!-- Sub-dropdown Level 1 -->
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-khach" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng khách</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-ngu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng ngủ</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=bep-an" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item Cap 0: Kien Truc -->
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=kien-truc" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-building text-emeraldMain mr-2"></i>Thiết Kế & Xây Dựng</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=nha-pho" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Nhà phố giếng trời</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=biet-thu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Biệt thự sinh thái</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item Cap 0: Phong Thuy -->
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-compass text-emeraldMain mr-2"></i>Phong Thủy Khoa Học</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=huong-nha" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Hướng nhà & Cửa chính</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=phong-thuy-bep" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phong thủy bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item Cap 0: Song Xanh -->
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=song-xanh" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-leaf text-emeraldMain mr-2"></i>Không Gian Sống Xanh</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=cay-trong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Cây cảnh trong nhà</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=tiet-kiem-nang-luong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Tiết kiệm năng lượng</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors">Blog kiến thức</a>
+        <a href="hoi-dap.html" class="hover:text-emeraldMain transition-colors">Hỏi đáp</a>
+        <a href="lookbook.html" class="hover:text-emeraldMain transition-colors">Không gian đẹp</a>
+        <a href="lien-he.html" class="hover:text-emeraldMain transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- Lengthened Search Box & Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <form action="tin-tuc.html" method="GET" class="relative hidden sm:block">
+          <input type="text" name="s" placeholder="Tìm kiếm bài viết, ý tưởng..." class="bg-stone-100 hover:bg-stone-200/50 border border-transparent text-xs px-4 py-2.5 pr-9 rounded-full focus:outline-none focus:border-emeraldMain focus:bg-white transition-all w-52 focus:w-72 font-sans">
+          <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-emeraldMain transition-colors text-xs">
+            <i class="fa fa-search font-sans"></i>
+          </button>
+        </form>
+
+        <button id="menuToggle" class="md:hidden text-2xl text-emeraldDeep p-2 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-emeraldMain/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <form action="tin-tuc.html" method="GET" class="relative py-2">
+        <input type="text" name="s" placeholder="Tìm kiếm bài viết..." class="w-full bg-stone-100 border border-neutral-200 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:border-emeraldMain">
+        <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-emeraldMain text-sm"><i class="fa fa-search"></i></button>
+      </form>
+      <a href="index.html" class="block py-2 text-emeraldMain font-semibold border-b border-emeraldMain/5">Trang chủ</a>
+      <a href="chuyen-muc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Chuyên mục</a>
+      <a href="tin-tuc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Blog kiến thức</a>
+      <a href="hoi-dap.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Hỏi đáp</a>
+      <a href="lookbook.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Không gian đẹp</a>
+      <a href="lien-he.html" class="block py-2 hover:text-emeraldMain">Liên hệ</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- SECTION 1: HERO -->
+    <section class="relative bg-emeraldDeep overflow-hidden">
+      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Content Left -->
+        <div class="lg:col-span-6 space-y-6 text-left">
+          <span class="inline-flex items-center gap-1.5 bg-emeraldLight text-emeraldMain text-xs font-semibold px-3 py-1 rounded-full border border-emeraldMain/10">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldMain animate-pulse"></span>
+            Cẩm Nang Không Gian Sống 2026
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight font-sans">
+            Khơi nguồn cảm hứng<br>
+            <span class="text-emeraldMain">Kiến tạo tổ ấm xanh</span>
+          </h1>
+          <p class="text-sm sm:text-base text-gray-300 font-light leading-relaxed max-w-xl font-body">
+            Chào mừng bạn đến với Cẩm Nang Nhà Đẹp. Chuyên trang tổng hợp những giải pháp kiến trúc sinh thái thông minh, xu hướng thiết kế nội thất mộc mạc tối giản và kiến thức phong thủy nhà ở khoa học.
+          </p>
+          <div class="pt-4 flex flex-wrap gap-4 font-sans">
+            <a href="tin-tuc.html" class="bg-emeraldMain hover:bg-emeraldHover text-white font-semibold text-sm px-6 py-3 rounded-full transition shadow-lg shadow-emeraldMain/25">
+              Khám phá bài viết
+            </a>
+            <a href="lien-he.html" class="bg-transparent hover:bg-white/5 border border-white/20 text-white font-semibold text-sm px-6 py-3 rounded-full transition">
+              Liên hệ tòa soạn
+            </a>
+          </div>
+        </div>
+
+        <!-- Image Right -->
+        <div class="lg:col-span-6 relative">
+          <div class="absolute -top-6 -left-6 w-32 h-32 bg-emeraldMain/10 rounded-full blur-2xl"></div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-emeraldMain/25 rounded-full blur-xl"></div>
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Phòng khách sáng tối giản" class="w-full h-full object-cover">
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- 5. SECTION NEWS (.tintuc) -->
-  <section class="tintuc py-16 bg-white border-t border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-8">
-      
-      <div class="flex items-center justify-between border-b border-gray-200 pb-4">
-        <h2 class="section-title text-2xl font-bold uppercase text-neutral-900">Tin tức & Sự kiện</h2>
-        <a href="tin-tuc.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:underline">
-          Xem thêm <i class="fa fa-arrow-right text-xs"></i>
+    <!-- SECTION 2: CÁC CHUYÊN MỤC -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emeraldMain/10 pb-4">
+        <div class="space-y-1 text-left">
+          <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep uppercase tracking-wide font-sans">Chuyên Mục Nổi Bật</h2>
+          <p class="text-xs text-neutral-500 font-body">Tìm kiếm ý tưởng thiết kế và kiến thức xây dựng theo từng chuyên đề chuyên sâu.</p>
+        </div>
+        <a href="chuyen-muc.html" class="text-xs font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-1.5 transition-colors font-sans uppercase tracking-wider bg-white border border-emeraldMain/15 px-4 py-2 rounded-full flex-shrink-0 self-start sm:self-auto">
+          Xem tất cả chuyên mục <i class="fa-solid fa-arrow-right-long"></i>
         </a>
       </div>
 
-      <!-- Carousel Container -->
-      <div class="relative overflow-hidden w-full px-2" id="news-carousel">
-        <div id="newsTrack" class="flex transition-transform duration-500 ease-in-out" style="transform: translateX(0px);">
-          
-          <!-- News 1 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2025/08/thiet-ke-noi-that-biet-thu-thong-tang-chi-minh-lam-vinh-yen-28.jpg" alt="Phòng ngủ master 30m2" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Thiết kế nội thất phòng ngủ master 30m2 tiện nghi và đẳng cấp</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 31/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Phòng ngủ master 30m2 là một không gian lý tưởng để tạo nên phòng ngủ đẳng cấp.
-                  </p>
-                </div>
-              </div>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Category 1 -->
+        <a href="chuyen-muc-chi-tiet.html?cat=noi-that" class="group block bg-white rounded-2xl border border-emeraldMain/5 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover-zoom">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Thiết kế nội thất" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/30 to-transparent"></div>
           </div>
-
-          <!-- News 2 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2024/10/Thiet-ke-noi-that-biet-thu-dep-bac-ninh-anh-ha-10.jpg" alt="Phòng ngủ master" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Thiết kế nội thất phòng ngủ Master – Không gian nghỉ ngơi đẳng cấp</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 28/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Phòng ngủ master là không gian riêng tư và quan trọng nhất trong căn nhà, nơi chủ...
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div class="p-6 text-left space-y-2">
+            <h3 class="font-bold text-lg text-emeraldDeep group-hover:text-emeraldMain transition-colors font-sans">Trang Trí Nội Thất</h3>
+            <p class="text-xs text-neutral-500 line-clamp-2 font-body">Xu hướng bài trí nội thất phòng ngủ master, sofa phòng khách tối giản Japandi sang trọng.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emeraldMain pt-2 font-sans">
+              Khám phá ngay <i class="fa-solid fa-arrow-right-long text-[10px] group-hover:translate-x-1 transition-transform"></i>
+            </span>
           </div>
+        </a>
 
-          <!-- News 3 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2024/10/thiet-ke-noi-that-biet-thu-tai-thanh-hoa-anh-hung-17.jpg" alt="Phòng khách liền bếp" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Thiết kế phòng khách liền bếp – Tối ưu không gian sống</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 25/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Thiết kế phòng khách liền bếp là xu hướng phổ biến trong các căn hộ hiện đại, đặc...
-                  </p>
-                </div>
-              </div>
-            </div>
+        <!-- Category 2 -->
+        <a href="chuyen-muc-chi-tiet.html?cat=kien-truc" class="group block bg-white rounded-2xl border border-emeraldMain/5 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover-zoom">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Kiến trúc xanh" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/30 to-transparent"></div>
           </div>
-
-          <!-- News 4 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2024/07/thiet-ke-noi-that-biet-thu-an-khang-anh-hung-4.jpg" alt="Căn hộ 80m2" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Thiết kế nội thất căn hộ 80m2 3 phòng ngủ: hiện đại, tiện nghi</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 20/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Thiết kế nội thất căn hộ 80m2 3 phòng ngủ là một thách thức khi phải cân bằng giữa...
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div class="p-6 text-left space-y-2">
+            <h3 class="font-bold text-lg text-emeraldDeep group-hover:text-emeraldMain transition-colors font-sans">Thiết Kế & Xây Dựng</h3>
+            <p class="text-xs text-neutral-500 line-clamp-2 font-body">Ý tưởng thiết kế biệt thự, nhà phố giếng trời sinh thái mát mẻ và tối ưu ánh sáng tự nhiên.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emeraldMain pt-2 font-sans">
+              Khám phá ngay <i class="fa-solid fa-arrow-right-long text-[10px] group-hover:translate-x-1 transition-transform"></i>
+            </span>
           </div>
+        </a>
 
-          <!-- News 5 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2026/06/sofa-go-oc-cho-hien-dai-song-1.jpg" alt="Sofa gỗ óc chó hiện đại 2026" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Xu hướng sử dụng sofa gỗ óc chó hiện đại năm 2026</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 15/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Sofa gỗ óc chó luôn là tâm điểm của phòng khách. Cùng khám phá những xu hướng thiết kế mới nhất...
-                  </p>
-                </div>
-              </div>
-            </div>
+        <!-- Category 3 -->
+        <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy" class="group block bg-white rounded-2xl border border-emeraldMain/5 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover-zoom">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
+            <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80" alt="Phong thủy khoa học" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/30 to-transparent"></div>
           </div>
-
-          <!-- News 6 -->
-          <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-3">
-            <div class="archive_col border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition bg-white h-full flex flex-col justify-between">
-              <div>
-                <div class="thumb aspect-[4/3] overflow-hidden bg-gray-100">
-                  <a href="tin-tuc.html">
-                    <img src="https://noithatlacgia.vn/wp-content/uploads/2026/05/sofa-go-oc-cho-thuyen.jpg" alt="Bàn ăn gỗ óc chó 8 ghế" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                  </a>
-                </div>
-                <div class="p-4 space-y-2">
-                  <h3 class="news_title_slider text-sm md:text-base font-bold text-neutral-900 line-clamp-2 hover:text-amber-600 transition">
-                    <a href="tin-tuc.html">Bàn ăn gỗ óc chó 8 ghế - Sự lựa chọn hoàn hảo cho phòng bếp</a>
-                  </h3>
-                  <div class="date text-[11px] text-gray-400"><i class="fa fa-calendar"></i> 10/10/2024</div>
-                  <p class="news_exrept text-xs md:text-sm text-gray-500 line-clamp-2 text-justify">
-                    Bộ bàn ăn gỗ óc chó 8 ghế không chỉ đáp ứng công năng sử dụng mà còn là điểm nhấn đẳng cấp...
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div class="p-6 text-left space-y-2">
+            <h3 class="font-bold text-lg text-emeraldDeep group-hover:text-emeraldMain transition-colors font-sans">Phong Thủy Khoa Học</h3>
+            <p class="text-xs text-neutral-500 line-clamp-2 font-body">Bố trí hướng bếp, giường ngủ, bàn thờ chuẩn phong thủy bát trạch hút tài lộc.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emeraldMain pt-2 font-sans">
+              Khám phá ngay <i class="fa-solid fa-arrow-right-long text-[10px] group-hover:translate-x-1 transition-transform"></i>
+            </span>
           </div>
+        </a>
+      </div>
+    </section>
 
+    <!-- SECTION 3: BÀI VIẾT MỚI NHẤT -->
+    <section class="py-16 bg-emeraldLight/30 border-t border-b border-emeraldMain/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emeraldMain/10 pb-4">
+          <div class="space-y-1 text-left">
+            <h2 class="text-2xl font-bold text-emeraldDeep uppercase tracking-wide font-sans">Bài Viết Mới Nhất</h2>
+            <p class="text-xs text-neutral-500 font-body">Cập nhật cẩm nang thiết kế và bài trí không gian sống liên tục.</p>
+          </div>
+          <a href="tin-tuc.html" class="text-xs font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-1.5 transition-colors font-sans uppercase tracking-wider bg-white border border-emeraldMain/15 px-4 py-2 rounded-full flex-shrink-0 self-start sm:self-auto">
+            Xem tất cả bài viết <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
         </div>
 
-        <!-- Prev/Next Controls for News Carousel -->
-        <button id="prevNews" class="absolute left-1 top-1/2 -translate-y-1/2 z-20 text-neutral-800 hover:text-amber-600 bg-white/90 hover:bg-white w-10 h-10 rounded-full flex items-center justify-center text-sm shadow-md border border-gray-200 hover:scale-105 transition" aria-label="Trước">
-          <i class="fa fa-chevron-left"></i>
-        </button>
-        <button id="nextNews" class="absolute right-1 top-1/2 -translate-y-1/2 z-20 text-neutral-800 hover:text-amber-600 bg-white/90 hover:bg-white w-10 h-10 rounded-full flex items-center justify-center text-sm shadow-md border border-gray-200 hover:scale-105 transition" aria-label="Sau">
-          <i class="fa fa-chevron-right"></i>
-        </button>
+        <!-- Slider Container Articles -->
+        <div class="relative overflow-hidden group/art" id="articlesCarouselWrapper">
+          <div class="flex transition-transform duration-700 ease-in-out" id="articlesSlider">
+            <!-- Rendered in groups of 3 articles -->
+          </div>
+
+          <!-- Slider Controls -->
+          <button id="btnPrevArticle" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="btnNextArticle" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LOOKBOOK KHÔNG GIAN ĐẸP -->
+    <section class="py-16 bg-white border-b border-emeraldMain/5 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emeraldMain/10 pb-4">
+          <div class="space-y-1 text-left">
+            <h2 class="text-2xl font-bold text-emeraldDeep uppercase tracking-wide font-sans">Lookbook Không Gian Đẹp</h2>
+            <p class="text-xs text-neutral-500 font-body">Bộ sưu tập ý tưởng thiết kế căn hộ, phòng ngủ, phòng khách sang trọng.</p>
+          </div>
+          <a href="lookbook.html" class="text-xs font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-1.5 transition-colors font-sans uppercase tracking-wider bg-ivory border border-emeraldMain/15 px-4 py-2 rounded-full flex-shrink-0 self-start sm:self-auto">
+            Xem toàn bộ Lookbook <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+
+        <!-- Slider Container Lookbook -->
+        <div class="relative overflow-hidden group/look" id="lookbookCarouselWrapper">
+          <div class="flex transition-transform duration-700 ease-in-out" id="lookbookSlider">
+            <!-- Rendered in groups of 4 photos -->
+          </div>
+
+          <!-- Slider Controls -->
+          <button id="btnPrevLookbook" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="btnNextLookbook" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TƯ VẤN & HỎI ĐÁP -->
+    <section class="py-16 bg-emeraldLight/20 border-b border-emeraldMain/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emeraldMain/10 pb-4">
+          <div class="space-y-1 text-left">
+            <h2 class="text-2xl font-bold text-emeraldDeep uppercase tracking-wide font-sans">Tư Vấn & Hỏi Đáp Chuyên Gia</h2>
+            <p class="text-xs text-neutral-500 font-body">Giải đáp các vướng mắc thiết kế và phong thủy thực tế từ độc giả.</p>
+          </div>
+          <a href="hoi-dap.html" class="text-xs font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-1.5 transition-colors font-sans uppercase tracking-wider bg-white border border-emeraldMain/15 px-4 py-2 rounded-full flex-shrink-0 self-start sm:self-auto">
+            Xem tất cả Hỏi đáp <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+
+        <!-- Slider Container Q&A Cards -->
+        <div class="relative overflow-hidden group/qa" id="qaCarouselWrapper">
+          <div class="flex transition-transform duration-700 ease-in-out" id="qaSlider">
+            <!-- Rendered in groups of 3 Q&A Article Cards -->
+          </div>
+
+          <!-- Slider Controls -->
+          <button id="btnPrevQA" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="btnNextQA" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-md text-emeraldDeep hover:bg-emeraldMain hover:text-white transition flex items-center justify-center text-sm z-10"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-emeraldDeep text-gray-300 pt-16 pb-8 border-t-2 border-emeraldMain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10 text-sm leading-relaxed">
+      <!-- Col 1 -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold font-sans">C</span>
+          <div class="flex flex-col">
+            <span class="font-bold text-white tracking-wider text-base font-sans">CẨM NANG</span>
+            <span class="font-light text-xs tracking-widest text-emeraldMain">NHÀ ĐẸP</span>
+          </div>
+        </a>
+        <p class="text-xs text-gray-400 pr-4 font-body">
+          Chuyên trang tổng hợp kiến thức thiết kế nội thất, cẩm nang xây dựng và tư vấn phong thủy nhà ở khoa học. Mang đến nguồn cảm hứng tinh tế và sinh thái cho tổ ấm của bạn.
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
       </div>
 
+      <!-- Col 2 -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Văn phòng Ban Biên Tập</h4>
+        <ul class="space-y-2.5 text-xs text-gray-400 font-body">
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> KĐT Dương Nội, Quận Hà Đông, TP. Hà Nội</li>
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> Vinhomes Grand Park, Phường Long Bình, TP. Thủ Đức, TP.HCM</li>
+          <li><i class="fa-solid fa-phone text-emeraldMain mr-2"></i> Hotline: <a href="tel:0966555355" class="hover:text-emeraldMain transition-colors">0966.555.355</a></li>
+          <li><i class="fa-solid fa-envelope text-emeraldMain mr-2"></i> Email: <a href="mailto:camnangnhadep.vietnam@gmail.com" class="hover:text-emeraldMain transition-colors">camnangnhadep.vietnam@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Liên kết nhanh</h4>
+        <ul class="space-y-2 text-xs text-gray-400 font-body">
+          <li><a href="index.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Trang chủ</a></li>
+          <li><a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Blog kiến thức</a></li>
+          <li><a href="chuyen-muc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Chuyên mục</a></li>
+          <li><a href="lien-he.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1"></i> Liên hệ / Hợp tác</a></li>
+        </ul>
+      </div>
     </div>
-  </section>
-
-  <!-- Footer Component Mount Point -->
-  <div id="footer-container"></div>
-
-  <!-- Floating Speed Dial Widgets Mount Point -->
-  <div id="widgets-container"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-body">
+      <p>© 2026 Cẩm Nang Nhà Đẹp. Tất cả các quyền được bảo lưu.</p>
+      <p>Thiết kế bởi BBT Cẩm Nang Nhà Đẹp</p>
+    </div>
+  </footer>
 
   <!-- Scripts -->
   <script src="data/site-data.js"></script>
-  <script src="components/header.js?v=4"></script>
-  <script src="components/footer.js"></script>
-  <script src="components/widgets.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="data/blog-data.js"></script>
+  <script>
+    // Toggle Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const articles = window.BlogData || [];
+      const consultations = window.BlogConsultations || [];
+
+      // 1. ARTICLES SLIDER
+      const artSlider = document.getElementById('articlesSlider');
+      if (artSlider && articles.length > 0) {
+        const grouped = [];
+        for (let i = 0; i < articles.length; i += 3) {
+          grouped.push(articles.slice(i, i + 3));
+        }
+
+        artSlider.innerHTML = grouped.map(group => `
+          <div class="w-full flex-shrink-0 grid grid-cols-1 md:grid-cols-3 gap-8">
+            ${group.map(a => `
+              <article class="bg-white rounded-2xl border border-emeraldMain/5 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <a href="bai-viet.html?id=${a.id}"><img src="${a.image}" alt="${a.title}" class="w-full h-full object-cover hover:scale-105 transition duration-500"></a>
+                  </div>
+                  <div class="p-6 space-y-3 font-body text-left">
+                    <div class="flex items-center gap-3 text-xs text-neutral-400">
+                      <span class="text-emeraldMain font-semibold uppercase tracking-wider">${a.categoryName}</span>
+                      <span>•</span>
+                      <span>${a.date}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-emeraldDeep hover:text-emeraldMain transition-colors line-clamp-2 font-sans">
+                      <a href="bai-viet.html?id=${a.id}">${a.title}</a>
+                    </h3>
+                    <p class="text-xs text-neutral-500 line-clamp-3 leading-relaxed">
+                      ${a.summary}
+                    </p>
+                  </div>
+                </div>
+                <div class="p-6 pt-2 border-t border-emeraldMain/5 flex items-center justify-between text-xs text-neutral-400 font-body">
+                  <span>Tác giả: <strong class="text-neutral-600">${a.author}</strong></span>
+                  <a href="bai-viet.html?id=${a.id}" class="font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-0.5 font-sans">Đọc tiếp <i class="fa-solid fa-angle-right"></i></a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `).join('');
+
+        setupGroupAutoslide('articlesSlider', 'btnPrevArticle', 'btnNextArticle', 5000);
+      }
+
+      // 2. LOOKBOOK SLIDER
+      const lookData = [
+        { id: 1, title: "Zen Bedroom Idea", space: "Phòng ngủ Japandi", desc: "Không gian phòng ngủ mộc mạc Nhật Bản", img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" },
+        { id: 2, title: "Emerald Kitchen", space: "Bếp ăn hiện đại", desc: "Ẩm thực xanh mát ngập tràn ánh sáng", img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" },
+        { id: 3, title: "Urban Jungle Living", space: "Phòng khách mảng xanh", desc: "Kết nối thiên nhiên vào lòng phố thị", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" },
+        { id: 4, title: "Vườn treo giếng trời", space: "Tiểu cảnh sân vườn", desc: "Khoảng thở sinh thái trong nhà phố", img: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80" }
+      ];
+      const lookSlider = document.getElementById('lookbookSlider');
+      if (lookSlider) {
+        const grouped = [lookData];
+        lookSlider.innerHTML = grouped.map(group => `
+          <div class="w-full flex-shrink-0 grid grid-cols-2 md:grid-cols-4 gap-4">
+            ${group.map(item => `
+              <a href="lookbook-chi-tiet.html?id=${item.id}" class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-stone-100 shadow-sm hover:shadow-lg transition-all duration-500 hover-zoom block">
+                <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/80 via-emeraldDeep/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-5 text-left">
+                  <span class="text-[9px] bg-emeraldMain text-white font-bold px-2 py-0.5 rounded uppercase self-start mb-1 font-sans">${item.space}</span>
+                  <h4 class="text-white font-bold text-sm font-sans">${item.title}</h4>
+                  <p class="text-[10px] text-emeraldLight/80 font-body">${item.desc}</p>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        `).join('');
+
+        setupGroupAutoslide('lookbookSlider', 'btnPrevLookbook', 'btnNextLookbook', 6000);
+      }
+
+      // 3. Q&A ARTICLE CARDS SLIDER
+      const qaImages = [
+        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80"
+      ];
+
+      const qaSlider = document.getElementById('qaSlider');
+      if (qaSlider && consultations.length > 0) {
+        const grouped = [];
+        for (let i = 0; i < consultations.length; i += 3) {
+          grouped.push(consultations.slice(i, i + 3));
+        }
+
+        qaSlider.innerHTML = grouped.map((group, gIdx) => `
+          <div class="w-full flex-shrink-0 grid grid-cols-1 md:grid-cols-3 gap-8">
+            ${group.map((qa, idx) => `
+              <article class="bg-white rounded-2xl border border-emeraldMain/5 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
+                    <a href="hoi-dap-chi-tiet.html?id=${qa.id}">
+                      <img src="${qaImages[(gIdx * 3 + idx) % qaImages.length]}" alt="${qa.question}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </a>
+                    <span class="absolute top-3 left-3 bg-emeraldMain text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider font-sans">
+                      <i class="fa-solid fa-circle-question mr-1"></i> Hỏi đáp chuyên gia
+                    </span>
+                  </div>
+                  <div class="p-6 space-y-3 font-body text-left">
+                    <div class="flex items-center gap-2 text-[10px] text-neutral-400">
+                      <span>Độc giả: <strong class="text-neutral-600">${qa.asker}</strong></span>
+                      <span>•</span>
+                      <span>${qa.date}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-emeraldDeep hover:text-emeraldMain transition-colors line-clamp-3 font-sans leading-snug">
+                      <a href="hoi-dap-chi-tiet.html?id=${qa.id}">${qa.question}</a>
+                    </h3>
+                  </div>
+                </div>
+                <div class="p-6 pt-2 border-t border-emeraldMain/5 flex items-center justify-between text-xs text-neutral-400 font-body">
+                  <span>Cố vấn: <strong class="text-emeraldMain">${qa.expert}</strong></span>
+                  <a href="hoi-dap-chi-tiet.html?id=${qa.id}" class="font-bold text-emeraldMain hover:text-emeraldHover inline-flex items-center gap-0.5 font-sans">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `).join('');
+
+        setupGroupAutoslide('qaSlider', 'btnPrevQA', 'btnNextQA', 5500);
+      }
+    });
+
+    // PAGE GROUP AUTOSLIDE HELPER FUNCTION
+    function setupGroupAutoslide(sliderId, prevBtnId, nextBtnId, intervalTime) {
+      const slider = document.getElementById(sliderId);
+      const prevBtn = document.getElementById(prevBtnId);
+      const nextBtn = document.getElementById(nextBtnId);
+      if (!slider) return;
+
+      let currentIndex = 0;
+      const totalPages = slider.children.length;
+      if (totalPages <= 1) return;
+
+      function slideToPage(index) {
+        if (index < 0) index = totalPages - 1;
+        if (index >= totalPages) index = 0;
+        currentIndex = index;
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          slideToPage(currentIndex + 1);
+          resetTimer();
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          slideToPage(currentIndex - 1);
+          resetTimer();
+        });
+      }
+
+      let timer = setInterval(() => {
+        slideToPage(currentIndex + 1);
+      }, intervalTime);
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          slideToPage(currentIndex + 1);
+        }, intervalTime);
+      }
+    }
+  </script>
 </body>
 </html>
-
-

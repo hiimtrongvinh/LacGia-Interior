@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Tư Vấn & Hỏi Đáp - Cẩm Nang Nhà Đẹp</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#fcfbf7',
+            emeraldDeep: '#022c22',
+            emeraldMain: '#047857',
+            emeraldHover: '#065f46',
+            emeraldLight: '#f0fdf4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-ivory text-neutral-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-emeraldMain/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold shadow-md shadow-emeraldMain/20 group-hover:scale-105 transition-transform font-sans">C</span>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg leading-tight tracking-wider text-emeraldDeep font-sans">CẨM NANG</span>
+          <span class="font-light text-xs tracking-widest text-emeraldMain font-sans">NHÀ ĐẸP</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav with 2-Level Dropdown -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-neutral-600">
+        <a href="index.html" class="hover:text-emeraldMain transition-colors">Trang chủ</a>
+        <div class="relative group py-2">
+          <a href="chuyen-muc.html" class="flex items-center gap-1 hover:text-emeraldMain transition-colors">
+            Chuyên mục <i class="fa-solid fa-chevron-down text-[10px] opacity-60 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-64">
+            <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1 text-xs">
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=noi-that" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-couch text-emeraldMain mr-2"></i>Trang Trí Nội Thất</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-khach" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng khách</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=phong-ngu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phòng ngủ</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=noi-that&subcat=bep-an" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=kien-truc" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-building text-emeraldMain mr-2"></i>Thiết Kế & Xây Dựng</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=nha-pho" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Nhà phố giếng trời</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=kien-truc&subcat=biet-thu" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Biệt thự sinh thái</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-compass text-emeraldMain mr-2"></i>Phong Thủy Khoa Học</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=huong-nha" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Hướng nhà & Cửa chính</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=phong-thuy&subcat=phong-thuy-bep" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Phong thủy bếp ăn</a>
+                  </div>
+                </div>
+              </div>
+              <div class="relative group/sub">
+                <a href="chuyen-muc-chi-tiet.html?cat=song-xanh" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emeraldLight hover:text-emeraldMain font-semibold transition">
+                  <span><i class="fa-solid fa-leaf text-emeraldMain mr-2"></i>Không Gian Sống Xanh</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <div class="absolute left-full top-0 pl-2 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 w-52">
+                  <div class="bg-white rounded-2xl shadow-xl border border-emeraldMain/10 p-2 space-y-1">
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=cay-trong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Cây cảnh trong nhà</a>
+                    <a href="chuyen-muc-chi-tiet.html?cat=song-xanh&subcat=tiet-kiem-nang-luong" class="block px-3 py-2 rounded-lg hover:bg-emeraldLight hover:text-emeraldMain transition">Tiết kiệm năng lượng</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors">Blog kiến thức</a>
+        <a href="hoi-dap.html" class="text-emeraldMain font-semibold hover:text-emeraldHover transition-colors">Hỏi đáp</a>
+        <a href="lookbook.html" class="hover:text-emeraldMain transition-colors">Không gian đẹp</a>
+        <a href="lien-he.html" class="hover:text-emeraldMain transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- Lengthened Search Box & Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <form action="tin-tuc.html" method="GET" class="relative hidden sm:block">
+          <input type="text" name="s" placeholder="Tìm kiếm bài viết, câu hỏi..." class="bg-stone-100 hover:bg-stone-200/50 border border-transparent text-xs px-4 py-2.5 pr-9 rounded-full focus:outline-none focus:border-emeraldMain focus:bg-white transition-all w-52 focus:w-72 font-sans">
+          <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-emeraldMain transition-colors text-xs">
+            <i class="fa fa-search font-sans"></i>
+          </button>
+        </form>
+        <button id="menuToggle" class="md:hidden text-2xl text-emeraldDeep p-2 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-emeraldMain/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <form action="tin-tuc.html" method="GET" class="relative py-2">
+        <input type="text" name="s" placeholder="Tìm kiếm bài viết..." class="w-full bg-stone-100 border border-neutral-200 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:border-emeraldMain">
+        <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-emeraldMain text-sm"><i class="fa fa-search"></i></button>
+      </form>
+      <a href="index.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Trang chủ</a>
+      <a href="chuyen-muc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Chuyên mục</a>
+      <a href="tin-tuc.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Blog kiến thức</a>
+      <a href="hoi-dap.html" class="block py-2 text-emeraldMain font-semibold border-b border-emeraldMain/5">Hỏi đáp</a>
+      <a href="lookbook.html" class="block py-2 hover:text-emeraldMain border-b border-emeraldMain/5">Không gian đẹp</a>
+      <a href="lien-he.html" class="block py-2 hover:text-emeraldMain">Liên hệ</a>
+    </div>
+  </header>
+
+  <!-- BANNER HEADER -->
+  <div class="bg-emeraldDeep text-white py-10 border-b border-emeraldMain/10 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left space-y-3">
+      <span class="text-xs font-bold text-emeraldMain uppercase tracking-widest bg-white/5 border border-white/10 px-3 py-1 rounded-full font-sans">Góc giải đáp kiến trúc & phong thủy</span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-white font-sans" id="qaTitle">Tiêu đề câu hỏi tư vấn</h1>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-gray-300 font-medium pt-1" id="qaMeta">
+        <!-- Meta info loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER WITH SIDEBAR -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- LEFT COLUMN: QA Article Content (col-span-8) -->
+      <article class="lg:col-span-8 bg-white border border-emeraldMain/5 p-6 sm:p-10 rounded-3xl shadow-sm space-y-8 text-left">
+        
+        <!-- Reader Question Box -->
+        <div class="bg-emeraldLight/60 border border-emeraldMain/15 p-6 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between text-xs text-emeraldMain font-bold uppercase tracking-wider font-sans">
+            <span><i class="fa-solid fa-circle-question mr-1 text-base"></i> Câu hỏi từ độc giả</span>
+            <span id="qaAskerName" class="text-neutral-500 font-normal">Độc giả</span>
+          </div>
+          <h2 class="font-bold text-base text-emeraldDeep font-sans leading-snug" id="qaQuestionText">
+            Nội dung câu hỏi...
+          </h2>
+        </div>
+
+        <!-- Expert Response Body -->
+        <div class="space-y-6 text-sm sm:text-base text-neutral-700 leading-relaxed font-body" id="qaAnswerBody">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <!-- Expert Badge Card -->
+        <div class="bg-stone-50 border border-neutral-200/60 p-5 rounded-2xl flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-emeraldMain text-white flex items-center justify-center font-bold text-lg font-sans" id="qaExpertAvatar">H</div>
+            <div class="text-left">
+              <h4 class="font-bold text-neutral-900 text-sm font-sans" id="qaExpertName">KTS. Hoàng Lâm</h4>
+              <p class="text-[10px] text-emeraldMain uppercase font-bold tracking-wider font-sans" id="qaExpertRole">Cố vấn kiến trúc & Nội thất</p>
+            </div>
+          </div>
+          <a href="lien-he.html" class="bg-emeraldMain hover:bg-emeraldHover text-white text-xs font-bold px-4 py-2 rounded-full transition shadow-sm font-sans">Đặt câu hỏi riêng</a>
+        </div>
+
+      </article>
+
+      <!-- RIGHT COLUMN: SIDEBAR RECOMMENDED QUESTIONS (col-span-4) -->
+      <aside class="lg:col-span-4 space-y-8 bg-white border border-emeraldMain/5 p-6 rounded-3xl text-left">
+        
+        <!-- Widget: Related QA Questions -->
+        <div class="space-y-4">
+          <h3 class="font-bold text-sm text-emeraldDeep uppercase border-b-2 border-emeraldMain pb-2 tracking-wider font-sans">Câu Hỏi Tư Vấn Khác</h3>
+          <div class="space-y-4" id="relatedQASidebar">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Widget: Ask Form Prompt -->
+        <div class="bg-emeraldLight/40 border border-emeraldMain/15 rounded-2xl p-5 space-y-3">
+          <h4 class="font-bold text-xs text-emeraldDeep uppercase font-sans">Bạn cần tư vấn phong thủy?</h4>
+          <p class="text-xs text-neutral-500 leading-relaxed font-body">Gửi câu hỏi tới Ban biên tập để nhận lời khuyên từ các kiến trúc sư liên kết.</p>
+          <a href="hoi-dap.html" class="block text-center w-full bg-emeraldMain hover:bg-emeraldHover text-white text-xs font-bold py-2.5 rounded-full transition uppercase font-sans">Gửi câu hỏi ngay</a>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-emeraldDeep text-gray-300 pt-16 pb-8 border-t-2 border-emeraldMain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10 text-sm leading-relaxed">
+      <!-- Col 1 -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-10 h-10 rounded-xl bg-emeraldMain flex items-center justify-center text-white text-xl font-bold font-sans">C</span>
+          <div class="flex flex-col">
+            <span class="font-bold text-white tracking-wider text-base font-sans">CẨM NANG</span>
+            <span class="font-light text-xs tracking-widest text-emeraldMain">NHÀ ĐẸP</span>
+          </div>
+        </a>
+        <p class="text-xs text-gray-400 pr-4 font-body">
+          Chuyên trang tổng hợp kiến thức thiết kế nội thất, cẩm nang xây dựng và tư vấn phong thủy nhà ở khoa học. Mang đến nguồn cảm hứng tinh tế và sinh thái cho tổ ấm của bạn.
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emeraldMain text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Văn phòng Ban Biên Tập</h4>
+        <ul class="space-y-2.5 text-xs text-gray-400 font-body">
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> KĐT Dương Nội, Quận Hà Đông, TP. Hà Nội</li>
+          <li><i class="fa-solid fa-map-marker-alt text-emeraldMain mr-2"></i> Vinhomes Grand Park, Phường Long Bình, TP. Thủ Đức, TP.HCM</li>
+          <li><i class="fa-solid fa-phone text-emeraldMain mr-2"></i> Hotline: <a href="tel:0966555355" class="hover:text-emeraldMain transition-colors">0966.555.355</a></li>
+          <li><i class="fa-solid fa-envelope text-emeraldMain mr-2"></i> Email: <a href="mailto:camnangnhadep.vietnam@gmail.com" class="hover:text-emeraldMain transition-colors">camnangnhadep.vietnam@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-bold text-white uppercase tracking-wider text-sm border-b border-white/5 pb-2">Liên kết nhanh</h4>
+        <ul class="space-y-2 text-xs text-gray-400 font-body">
+          <li><a href="index.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1 font-sans"></i> Trang chủ</a></li>
+          <li><a href="tin-tuc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1 font-sans"></i> Blog kiến thức</a></li>
+          <li><a href="chuyen-muc.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1 font-sans"></i> Chuyên mục</a></li>
+          <li><a href="lien-he.html" class="hover:text-emeraldMain transition-colors"><i class="fa fa-chevron-right text-[10px] text-emeraldMain mr-1 font-sans"></i> Liên hệ / Hợp tác</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-body">
+      <p>© 2026 Cẩm Nang Nhà Đẹp. Tất cả các quyền được bảo lưu.</p>
+      <p>Thiết kế bởi BBT Cẩm Nang Nhà Đẹp</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/site-data.js"></script>
+  <script src="data/blog-data.js"></script>
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const qaId = parseInt(urlParams.get('id')) || 1;
+      const consultations = window.BlogConsultations || [];
+
+      const currentQa = consultations.find(q => q.id === qaId) || consultations[0];
+
+      if (currentQa) {
+        document.title = `Hỏi Đáp: ${currentQa.question} - Cẩm Nang Nhà Đẹp`;
+        document.getElementById('qaTitle').innerText = currentQa.question;
+        document.getElementById('qaMeta').innerHTML = `
+          <span><i class="fa-solid fa-user text-emeraldMain mr-1"></i>Hỏi bởi: ${currentQa.asker}</span>
+          <span class="mx-2 text-neutral-500">|</span>
+          <span><i class="fa-solid fa-calendar text-emeraldMain mr-1"></i>Ngày đăng: ${currentQa.date}</span>
+        `;
+        document.getElementById('qaAskerName').innerText = `Họ tên: ${currentQa.asker}`;
+        document.getElementById('qaQuestionText').innerText = currentQa.question;
+
+        // Render full answer content
+        document.getElementById('qaAnswerBody').innerHTML = `
+          <p class="font-semibold text-emeraldDeep">Chào bạn <strong>${currentQa.asker}</strong>,</p>
+          <p class="leading-relaxed">${currentQa.answer}</p>
+          <div class="my-6 aspect-[16/9] rounded-2xl overflow-hidden bg-stone-100 border border-emeraldMain/10">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" alt="Gợi ý thiết kế" class="w-full h-full object-cover">
+          </div>
+          <p class="leading-relaxed">Khi thiết kế, bạn cần chú ý cân bằng giữa ánh sáng tự nhiên và luồng khí đối lưu trong phòng. Tránh đặt các vật dụng cản trở lối đi hoặc cửa chính để gián tiếp giúp năng lượng tích cực lưu thông tốt nhất.</p>
+        `;
+
+        document.getElementById('qaExpertName').innerText = currentQa.expert;
+        document.getElementById('qaExpertRole').innerText = currentQa.expertRole;
+        document.getElementById('qaExpertAvatar').innerText = currentQa.expert[0];
+
+        // Render Sidebar Recommended QAs
+        const sideContainer = document.getElementById('relatedQASidebar');
+        const related = consultations.filter(q => q.id !== currentQa.id);
+
+        if (sideContainer) {
+          sideContainer.innerHTML = related.map(q => `
+            <div class="space-y-1 pb-3 border-b border-neutral-100 last:border-b-0 last:pb-0">
+              <h4 class="text-xs font-bold text-emeraldDeep hover:text-emeraldMain transition-colors leading-snug font-sans">
+                <a href="hoi-dap-chi-tiet.html?id=${q.id}"><i class="fa-solid fa-circle-question text-emeraldMain mr-1 text-xs"></i>${q.question}</a>
+              </h4>
+              <span class="text-[10px] text-neutral-400 block font-body">${q.date} • ${q.asker}</span>
+            </div>
+          `).join('');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
